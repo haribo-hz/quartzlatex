@@ -1,10 +1,8 @@
 import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import rehypeMathjax from "rehype-mathjax/svg";
-import rehypeTypst from "@myriaddreamin/rehype-typst";
 import type { QuartzTransformerPlugin } from "@quartz-community/types";
 import type { KatexOptions } from "katex";
 import { Fragment, h } from "preact";
+import { katexEngine, mathjaxEngine, typstEngine } from "./engines";
 import { markMath, obsidianMathClasses } from "./obsidian-math";
 
 export const KATEX_CSS = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
@@ -91,16 +89,16 @@ export const Latex: QuartzTransformerPlugin<Partial<LatexOptions>> = (opts) => {
   > => {
     switch (engine) {
       case "katex": {
-        return [[rehypeKatex, { output: "html", macros, ...(opts?.katexOptions ?? {}) }]];
+        return [[katexEngine, { output: "html", macros, ...(opts?.katexOptions ?? {}) }]];
       }
       case "typst": {
-        return [[rehypeTypst, opts?.typstOptions ?? {}]];
+        return [[typstEngine, opts?.typstOptions ?? {}]];
       }
       default:
       case "mathjax": {
         return [
           [
-            rehypeMathjax,
+            mathjaxEngine,
             {
               ...(opts?.mathJaxOptions ?? {}),
               tex: {
