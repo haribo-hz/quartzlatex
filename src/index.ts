@@ -1,3 +1,4 @@
+import "katex/contrib/mhchem"
 export { Latex } from "./transformer";
 export type { LatexOptions, Args } from "./transformer";
 
